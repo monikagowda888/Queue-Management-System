@@ -1,0 +1,65 @@
+.queue-status { max-width: 560px; }
+
+.qs-title {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--gray-900);
+}
+
+.qs-form {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+.qs-form .form-control { flex: 1; }
+
+.qs-result { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--gray-200); }
+
+.qs-result__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.qs-token-code { font-size: 1.1rem; font-weight: 700; color: var(--primary); }
+.qs-service    { font-size: 0.85rem; color: var(--gray-500); margin-top: 0.1rem; }
+
+.qs-stats {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.qs-stat {
+  flex: 1;
+  background: var(--gray-50);
+  border-radius: 8px;
+  padding: 0.7rem;
+  text-align: center;
+}
+
+.qs-stat__num {
+  display: block;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.qs-stat__label {
+  font-size: 0.72rem;
+  color: var(--gray-500);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+.qs-alert {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fde68a;
+  border-radius: 8px;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.88rem;
+}

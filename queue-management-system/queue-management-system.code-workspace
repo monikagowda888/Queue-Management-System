@@ -1,0 +1,234 @@
+{
+  "folders": [
+    {
+      "name": "🚀 API Gateway",
+      "path": "api-gateway"
+    },
+    {
+      "name": "👤 User Service",
+      "path": "user-service"
+    },
+    {
+      "name": "🎫 Queue Service",
+      "path": "queue-service"
+    },
+    {
+      "name": "🕐 Slot Service",
+      "path": "slot-service"
+    },
+    {
+      "name": "🔔 Notification Service",
+      "path": "notification-service"
+    },
+    {
+      "name": "🌐 Frontend (React + Vite)",
+      "path": "frontend"
+    },
+    {
+      "name": "📦 Root",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.tabSize": 2,
+    "editor.fontSize": 14,
+    "editor.wordWrap": "on",
+    "explorer.confirmDelete": false,
+    "files.autoSave": "onFocusChange",
+    "terminal.integrated.defaultProfile.linux": "bash",
+    "terminal.integrated.defaultProfile.osx": "zsh",
+    "terminal.integrated.defaultProfile.windows": "Command Prompt",
+    "workbench.colorTheme": "Default Dark Modern",
+    "workbench.startupEditor": "none",
+    "emmet.includeLanguages": {
+      "javascript": "javascriptreact"
+    },
+    "javascript.updateImportsOnFileMove.enabled": "always",
+    "search.exclude": {
+      "**/node_modules": true,
+      "**/dist": true,
+      "**/.git": true
+    },
+    "files.exclude": {
+      "**/node_modules": true,
+      "**/.git": true
+    }
+  },
+  "extensions": {
+    "recommendations": [
+      "esbenp.prettier-vscode",
+      "dbaeumer.vscode-eslint",
+      "ms-vscode.vscode-node-azure-pack",
+      "mongodb.mongodb-vscode",
+      "ms-azuretools.vscode-docker",
+      "dsznajder.es7-react-js-snippets",
+      "christian-kohler.path-intellisense",
+      "formulahendry.auto-rename-tag",
+      "pkief.material-icon-theme",
+      "eamodio.gitlens",
+      "humao.rest-client"
+    ]
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "▶ API Gateway",
+        "type": "node",
+        "request": "launch",
+        "cwd": "${workspaceFolder:🚀 API Gateway}",
+        "program": "${workspaceFolder:🚀 API Gateway}/server.js",
+        "envFile": "${workspaceFolder:🚀 API Gateway}/.env",
+        "restart": true,
+        "console": "integratedTerminal"
+      },
+      {
+        "name": "▶ User Service",
+        "type": "node",
+        "request": "launch",
+        "cwd": "${workspaceFolder:👤 User Service}",
+        "program": "${workspaceFolder:👤 User Service}/server.js",
+        "envFile": "${workspaceFolder:👤 User Service}/.env",
+        "restart": true,
+        "console": "integratedTerminal"
+      },
+      {
+        "name": "▶ Queue Service",
+        "type": "node",
+        "request": "launch",
+        "cwd": "${workspaceFolder:🎫 Queue Service}",
+        "program": "${workspaceFolder:🎫 Queue Service}/server.js",
+        "envFile": "${workspaceFolder:🎫 Queue Service}/.env",
+        "restart": true,
+        "console": "integratedTerminal"
+      },
+      {
+        "name": "▶ Slot Service",
+        "type": "node",
+        "request": "launch",
+        "cwd": "${workspaceFolder:🕐 Slot Service}",
+        "program": "${workspaceFolder:🕐 Slot Service}/server.js",
+        "envFile": "${workspaceFolder:🕐 Slot Service}/.env",
+        "restart": true,
+        "console": "integratedTerminal"
+      },
+      {
+        "name": "▶ Notification Service",
+        "type": "node",
+        "request": "launch",
+        "cwd": "${workspaceFolder:🔔 Notification Service}",
+        "program": "${workspaceFolder:🔔 Notification Service}/server.js",
+        "envFile": "${workspaceFolder:🔔 Notification Service}/.env",
+        "restart": true,
+        "console": "integratedTerminal"
+      }
+    ],
+    "compounds": [
+      {
+        "name": "🚀 Launch All Services",
+        "configurations": [
+          "▶ API Gateway",
+          "▶ User Service",
+          "▶ Queue Service",
+          "▶ Slot Service",
+          "▶ Notification Service"
+        ],
+        "stopAll": true
+      }
+    ]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Install All Dependencies",
+        "type": "shell",
+        "command": "for dir in api-gateway user-service queue-service slot-service notification-service frontend; do echo \"Installing $dir...\"; (cd $dir && npm install); done",
+        "group": "build",
+        "presentation": {
+          "reveal": "always",
+          "panel": "new"
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "🐳 Docker Compose Up",
+        "type": "shell",
+        "command": "docker-compose up --build",
+        "group": "build",
+        "presentation": {
+          "reveal": "always",
+          "panel": "new"
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "🐳 Docker Compose Down",
+        "type": "shell",
+        "command": "docker-compose down",
+        "group": "build",
+        "presentation": {
+          "reveal": "always",
+          "panel": "shared"
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "▶ Start API Gateway",
+        "type": "shell",
+        "command": "npm run dev",
+        "options": { "cwd": "${workspaceFolder:🚀 API Gateway}" },
+        "group": "test",
+        "presentation": { "reveal": "always", "panel": "new" },
+        "problemMatcher": []
+      },
+      {
+        "label": "▶ Start User Service",
+        "type": "shell",
+        "command": "npm run dev",
+        "options": { "cwd": "${workspaceFolder:👤 User Service}" },
+        "group": "test",
+        "presentation": { "reveal": "always", "panel": "new" },
+        "problemMatcher": []
+      },
+      {
+        "label": "▶ Start Queue Service",
+        "type": "shell",
+        "command": "npm run dev",
+        "options": { "cwd": "${workspaceFolder:🎫 Queue Service}" },
+        "group": "test",
+        "presentation": { "reveal": "always", "panel": "new" },
+        "problemMatcher": []
+      },
+      {
+        "label": "▶ Start Slot Service",
+        "type": "shell",
+        "command": "npm run dev",
+        "options": { "cwd": "${workspaceFolder:🕐 Slot Service}" },
+        "group": "test",
+        "presentation": { "reveal": "always", "panel": "new" },
+        "problemMatcher": []
+      },
+      {
+        "label": "▶ Start Notification Service",
+        "type": "shell",
+        "command": "npm run dev",
+        "options": { "cwd": "${workspaceFolder:🔔 Notification Service}" },
+        "group": "test",
+        "presentation": { "reveal": "always", "panel": "new" },
+        "problemMatcher": []
+      },
+      {
+        "label": "▶ Start Frontend",
+        "type": "shell",
+        "command": "npm run dev",
+        "options": { "cwd": "${workspaceFolder:🌐 Frontend (React + Vite)}" },
+        "group": "test",
+        "presentation": { "reveal": "always", "panel": "new" },
+        "problemMatcher": []
+      }
+    ]
+  }
+}

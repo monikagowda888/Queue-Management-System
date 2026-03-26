@@ -1,0 +1,143 @@
+### Queue Management System — API Tests
+### Requires VS Code "REST Client" extension (humao.rest-client)
+
+@base = http://localhost:5000
+@contentType = application/json
+
+# ─────────────────────────────────────────
+# 🔐 AUTH
+# ─────────────────────────────────────────
+
+### Register a new user
+POST {{base}}/api/users/register
+Content-Type: {{contentType}}
+
+{
+  "name": "John Doe",
+  "email": "john@example.com",
+  "phone": "+919876543210",
+  "password": "secret123"
+}
+
+###
+
+### Login
+# @name login
+POST {{base}}/api/users/login
+Content-Type: {{contentType}}
+
+{
+  "email": "john@example.com",
+  "password": "secret123"
+}
+
+###
+
+@token = {{login.response.body.token}}
+@userId = {{login.response.body.user.id}}
+
+# ─────────────────────────────────────────
+# 🎫 QUEUE
+# ─────────────────────────────────────────
+
+### Book a token
+# @name book
+POST {{base}}/api/queues/book
+Content-Type: {{contentType}}
+Authorization: Bearer {{token}}
+
+{
+  "userId": "{{userId}}",
+  "userName": "John Doe",
+  "userPhone": "+919876543210",
+  "serviceName": "General Consultation"
+}
+
+###
+
+@tokenCode = {{book.response.body.queue.tokenCode}}
+@queueId   = {{book.response.body.queue._id}}
+
+### Get all queues (today)
+GET {{base}}/api/queues
+Authorization: Bearer {{token}}
+
+###
+
+### Get user's queues
+GET {{base}}/api/queues/user/{{userId}}
+Authorization: Bearer {{token}}
+
+###
+
+### Get token status
+GET {{base}}/api/queues/status/{{tokenCode}}
+
+###
+
+### Update queue status
+PATCH {{base}}/api/queues/{{queueId}}/status
+Content-Type: {{contentType}}
+Authorization: Bearer {{token}}
+
+{
+  "status": "serving"
+}
+
+###
+
+### Cancel token
+DELETE {{base}}/api/queues/{{queueId}}
+Authorization: Bearer {{token}}
+
+# ─────────────────────────────────────────
+# 🕐 SLOTS
+# ─────────────────────────────────────────
+
+### Get all slots
+GET {{base}}/api/slots
+
+###
+
+### Get slot for a queue
+GET {{base}}/api/slots/queue/{{queueId}}
+
+# ─────────────────────────────────────────
+# 🔔 NOTIFICATIONS
+# ─────────────────────────────────────────
+
+### Get user notifications
+GET {{base}}/api/notifications/user/{{userId}}
+Authorization: Bearer {{token}}
+
+###
+
+### Send a manual notification
+POST {{base}}/api/notifications/send
+Content-Type: {{contentType}}
+
+{
+  "userId": "{{userId}}",
+  "userPhone": "+919876543210",
+  "message": "Your token is almost up — please proceed to counter 3.",
+  "type": "near_turn"
+}
+
+# ─────────────────────────────────────────
+# 🏥 HEALTH CHECKS
+# ─────────────────────────────────────────
+
+### API Gateway health
+GET {{base}}/health
+
+### User Service health
+GET http://localhost:5001/health
+
+### Queue Service health
+GET http://localhost:5002/health
+
+### Slot Service health
+GET http://localhost:5003/health
+
+### Notification Service health
+GET http://localhost:5004/health
